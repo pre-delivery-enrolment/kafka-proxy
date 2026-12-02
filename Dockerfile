@@ -1,4 +1,4 @@
-FROM golang:1.23-alpine3.21 AS builder
+FROM golang:1.27.4-alpine3.23 AS builder
 
 RUN apk add --no-cache alpine-sdk ca-certificates
 
@@ -15,6 +15,8 @@ RUN mkdir -p build && \
     go build -mod=vendor -o build/kafka-proxy -ldflags "${LDFLAGS}" .
 
 FROM alpine:3.21
+
+RUN apk upgrade --no-cache zlib
 
 RUN apk add --no-cache ca-certificates libcap && \
     adduser --disabled-password --gecos "" \
